@@ -196,7 +196,7 @@ public class WindowMultiPiston extends AbstractWindowSkeleton
         if (tempInput.equals(output))
         {
             Utils.playErrorSound(Minecraft.getInstance().player);
-            Minecraft.getInstance().player.displayClientMessage(Component.translatable("com.ldtteam.multipiston.equalpos"), false);
+            Minecraft.getInstance().player.sendSystemMessage(Component.translatable("com.ldtteam.multipiston.equalpos"));
             this.inputDropdown.setSelectedIndex(COLORS.indexOf(COLOR_MAP.get(input)));
         }
         else
@@ -216,7 +216,7 @@ public class WindowMultiPiston extends AbstractWindowSkeleton
         if (tempOutput.equals(input))
         {
             Utils.playErrorSound(Minecraft.getInstance().player);
-            Minecraft.getInstance().player.displayClientMessage(Component.translatable("com.ldtteam.multipiston.equalpos"), false);
+            Minecraft.getInstance().player.sendSystemMessage(Component.translatable("com.ldtteam.multipiston.equalpos"));
             this.outputDropdown.setSelectedIndex(COLORS.indexOf(COLOR_MAP.get(output)));
         }
         else

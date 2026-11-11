@@ -54,7 +54,7 @@ public class MultiPistonBlock extends BaseEntityBlock
     @Override
     protected InteractionResult useWithoutItem(final BlockState state, final Level level, final BlockPos pos, final Player player, final BlockHitResult hitResult)
     {
-        if (level.isClientSide)
+        if (level.isClientSide())
         {
             new WindowMultiPiston(pos).open();
         }
@@ -71,7 +71,7 @@ public class MultiPistonBlock extends BaseEntityBlock
       final InteractionHand hand,
       final BlockHitResult hitResult)
     {
-        if (level.isClientSide)
+        if (level.isClientSide())
         {
             new WindowMultiPiston(pos).open();
         }
@@ -88,7 +88,7 @@ public class MultiPistonBlock extends BaseEntityBlock
     @Override
     public void neighborChanged(@NotNull final BlockState state, final Level level, @NotNull final BlockPos pos, @NotNull final Block block, @NotNull final BlockPos fromPos, final boolean isMoving)
     {
-        if(level.isClientSide)
+        if(level.isClientSide())
         {
             return;
         }

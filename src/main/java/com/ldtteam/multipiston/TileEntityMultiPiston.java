@@ -153,7 +153,7 @@ public class TileEntityMultiPiston extends BlockEntity implements IRotatableBloc
      */
     public void tick()
     {
-        if (level == null || level.isClientSide)
+        if (level == null || level.isClientSide())
         {
             return;
         }
