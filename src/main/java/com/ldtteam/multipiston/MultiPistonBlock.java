@@ -4,7 +4,6 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -41,9 +40,9 @@ public class MultiPistonBlock extends BaseEntityBlock
      * Constructor for the Substitution block.
      * sets the creative tab, as well as the resistance and the hardness.
      */
-    public MultiPistonBlock()
+    public MultiPistonBlock(final Properties properties)
     {
-        super(Properties.of().mapColor(MapColor.STONE).sound(SoundType.STONE).strength(BLOCK_HARDNESS, RESISTANCE).isRedstoneConductor((a,b,c) -> true));
+        super(properties.mapColor(MapColor.STONE).sound(SoundType.STONE).strength(BLOCK_HARDNESS, RESISTANCE).isRedstoneConductor((a,b,c) -> true));
     }
 
     /**
@@ -62,7 +61,7 @@ public class MultiPistonBlock extends BaseEntityBlock
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(
+    protected InteractionResult useItemOn(
       final ItemStack stack,
       final BlockState state,
       final Level level,
@@ -75,7 +74,7 @@ public class MultiPistonBlock extends BaseEntityBlock
         {
             new WindowMultiPiston(pos).open();
         }
-        return ItemInteractionResult.SUCCESS;
+        return InteractionResult.SUCCESS;
     }
 
     @NotNull
@@ -86,7 +85,7 @@ public class MultiPistonBlock extends BaseEntityBlock
     }
 
     @Override
-    public void neighborChanged(@NotNull final BlockState state, final Level level, @NotNull final BlockPos pos, @NotNull final Block block, @NotNull final BlockPos fromPos, final boolean isMoving)
+    public void neighborChanged(@NotNull final BlockState state, final Level level, @NotNull final BlockPos pos, @NotNull final Block block, @org.jetbrains.annotations.Nullable final net.minecraft.world.level.redstone.Orientation fromPos, final boolean isMoving)
     {
         if(level.isClientSide())
         {

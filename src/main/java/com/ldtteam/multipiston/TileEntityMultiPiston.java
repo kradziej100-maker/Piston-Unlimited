@@ -214,18 +214,18 @@ public class TileEntityMultiPiston extends BlockEntity implements IRotatableBloc
                         {
                             ((BucketPickup) tempState.getBlock()).pickupBlock(null, level, posToGo, tempState);
                         }
-                        this.level.neighborChanged(posToGo, tempState.getBlock(), posToGo);
+                        this.level.neighborChanged(posToGo, tempState.getBlock(), null);
 
                         if (tempState.getBlock() instanceof EntityBlock)
                         {
                             final BlockEntity blockEntity = level.getBlockEntity(posToGoFrom);
                             if (blockEntity != null)
                             {
-                                final CompoundTag tag = blockEntity.saveWithId(level.registryAccess());
+                                final CompoundTag tag = blockEntity.saveWithFullMetadata(level.registryAccess());
                                 final BlockEntity resultEntity = level.getBlockEntity(posToGo);
                                 if (resultEntity != null)
                                 {
-                                    resultEntity.loadWithComponents(tag, level.registryAccess());
+                                    resultEntity.loadWithComponents(com.ldtteam.structurize.api.NbtCompat.input(tag, level.registryAccess()));
                                 }
                             }
                         }
@@ -248,7 +248,7 @@ public class TileEntityMultiPiston extends BlockEntity implements IRotatableBloc
     {
         final List<Entity> entities = level.getEntitiesOfClass(Entity.class, new AABB(posToGo));
         final BlockPos vector = posToGo.subtract(pos);
-        final BlockPos posTo = posToGo.relative(getNearest(vector.getX(), vector.getY(), vector.getZ()));
+        final BlockPos posTo = posToGo.relative(getNearest(vector.getX(), vector.getY(), vector.getZ(), net.minecraft.core.Direction.NORTH));
         for (final Entity entity : entities)
         {
             entity.teleportTo(posTo.getX() + 0.5D, posTo.getY() + 0.5D, posTo.getZ() + 0.5D);
@@ -371,29 +371,33 @@ public class TileEntityMultiPiston extends BlockEntity implements IRotatableBloc
     }
 
     @Override
-    public void loadAdditional(@NotNull final CompoundTag compound, final HolderLookup.Provider provider)
+    public void loadAdditional(final net.minecraft.world.level.storage.ValueInput valueInput)
     {
-        super.loadAdditional(compound, provider);
+        final net.minecraft.nbt.CompoundTag compound = com.ldtteam.structurize.api.NbtCompat.tag(valueInput);
+        final net.minecraft.core.HolderLookup.Provider provider = valueInput.lookup();
+        super.loadAdditional(valueInput);
 
-        range = compound.getInt(TAG_RANGE);
-        this.progress = compound.getInt(TAG_PROGRESS);
-        input = values()[compound.getInt(TAG_DIRECTION)];
-        on = compound.getBoolean(TAG_INPUT);
-        if (compound.getAllKeys().contains(TAG_OUTPUT_DIRECTION))
+        range = compound.getIntOr(TAG_RANGE, 0);
+        this.progress = compound.getIntOr(TAG_PROGRESS, 0);
+        input = values()[compound.getIntOr(TAG_DIRECTION, 0)];
+        on = compound.getBooleanOr(TAG_INPUT, false);
+        if (compound.keySet().contains(TAG_OUTPUT_DIRECTION))
         {
-            output = values()[compound.getInt(TAG_OUTPUT_DIRECTION)];
+            output = values()[compound.getIntOr(TAG_OUTPUT_DIRECTION, 0)];
         }
         else
         {
             output = input.getOpposite();
         }
-        speed = compound.getInt(TAG_SPEED);
+        speed = compound.getIntOr(TAG_SPEED, 0);
     }
 
     @Override
-    public void saveAdditional(@NotNull final CompoundTag compound, final HolderLookup.Provider provider)
+    public void saveAdditional(final net.minecraft.world.level.storage.ValueOutput valueOutput)
     {
-        super.saveAdditional(compound, provider);
+        final net.minecraft.nbt.CompoundTag compound = com.ldtteam.structurize.api.NbtCompat.tag(valueOutput);
+        final net.minecraft.core.HolderLookup.Provider provider = com.ldtteam.structurize.api.NbtCompat.lookup(valueOutput);
+        super.saveAdditional(valueOutput);
         compound.putInt(TAG_RANGE, range);
         compound.putInt(TAG_PROGRESS, progress);
         compound.putInt(TAG_DIRECTION, input.ordinal());
@@ -406,23 +410,25 @@ public class TileEntityMultiPiston extends BlockEntity implements IRotatableBloc
     }
 
     @Override
-    public void handleUpdateTag(final CompoundTag tag, final HolderLookup.Provider provider)
+    public void handleUpdateTag(final net.minecraft.world.level.storage.ValueInput valueInput)
     {
-        this.loadAdditional(tag, provider);
+        final net.minecraft.nbt.CompoundTag tag = com.ldtteam.structurize.api.NbtCompat.tag(valueInput);
+        final net.minecraft.core.HolderLookup.Provider provider = valueInput.lookup();
+        this.loadAdditional(com.ldtteam.structurize.api.NbtCompat.input(tag, provider));
     }
 
     @Override
-    public void onDataPacket(final Connection net, final ClientboundBlockEntityDataPacket pkt, final HolderLookup.Provider provider)
+    public void onDataPacket(final net.minecraft.network.Connection net, final net.minecraft.world.level.storage.ValueInput valueInput)
     {
-        this.loadAdditional(pkt.getTag(), provider);
+        final net.minecraft.nbt.CompoundTag pktTag = com.ldtteam.structurize.api.NbtCompat.tag(valueInput);
+        final net.minecraft.core.HolderLookup.Provider provider = valueInput.lookup();
+        this.loadAdditional(com.ldtteam.structurize.api.NbtCompat.input(pktTag, provider));
     }
 
     @Nullable
     @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket()
     {
-        CompoundTag nbt = new CompoundTag();
-        this.saveAdditional(nbt, level.registryAccess());
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
@@ -430,7 +436,7 @@ public class TileEntityMultiPiston extends BlockEntity implements IRotatableBloc
     @Override
     public CompoundTag getUpdateTag(final HolderLookup.Provider provider)
     {
-        return saveWithId(provider);
+        return saveWithFullMetadata(provider);
     }
 
 

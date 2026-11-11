@@ -14,5 +14,5 @@ public final class ModTileEntities
     private ModTileEntities() { /* prevent construction */ }
 
     public static DeferredHolder<BlockEntityType<?>, BlockEntityType<TileEntityMultiPiston>>
-      multipiston = TILE_ENTITIES.register("multipistonte", () -> BlockEntityType.Builder.of(TileEntityMultiPiston::new, ModBlocks.multipiston.get()).build(null));
+      multipiston = TILE_ENTITIES.register("multipistonte", () -> new BlockEntityType<>(TileEntityMultiPiston::new, ModBlocks.multipiston.get()));
 }

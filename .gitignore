@@ -24,4 +24,6 @@
 /libs
 /logs
 
-/gradle/local.gradle
+/gradle/local.gradlerun/
+build/
+.gradle/

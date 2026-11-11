@@ -25,10 +25,10 @@ public class ModBlocks
      * @param <B> the block subclass for the factory response
      * @return the block entry saved to the registry
      */
-    public static <B extends Block> DeferredBlock<B> register(String name, Supplier<B> block)
+    public static <B extends Block> DeferredBlock<B> register(String name, java.util.function.Function<net.minecraft.world.level.block.state.BlockBehaviour.Properties, B> block)
     {
-        DeferredBlock<B> registered = BLOCKS.register(name.toLowerCase(Locale.ENGLISH), block);
-        ITEMS.register(name.toLowerCase(Locale.ENGLISH), () -> new BlockItem(registered.get(), new Item.Properties()));
+        DeferredBlock<B> registered = BLOCKS.registerBlock(name.toLowerCase(Locale.ENGLISH), block);
+        ITEMS.registerSimpleBlockItem(registered);
         return registered;
     }
 }

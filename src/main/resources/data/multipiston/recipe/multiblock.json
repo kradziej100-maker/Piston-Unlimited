@@ -7,16 +7,9 @@
     "PPP"
   ],
   "key": {
-    "S": {
-      "item": "minecraft:stone",
-      "data": 0
-    },
-    "R": {
-      "item": "minecraft:redstone_block"
-    },
-    "P": {
-      "item": "minecraft:piston"
-    }
+    "S": "minecraft:stone",
+    "R": "minecraft:redstone_block",
+    "P": "minecraft:piston"
   },
   "result": {
     "id": "multipiston:multipistonblock",
