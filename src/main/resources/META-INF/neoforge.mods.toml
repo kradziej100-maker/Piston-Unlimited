@@ -8,7 +8,6 @@ issueTrackerURL="https://github.com/ldtteam/Piston-Unlimited/issues/new/choose" 
 modId="multipiston" #mandatory
 version="${version}" #mandatory
 displayName="Multi-Piston" #mandatory
-logoFile="examplemod.png" #optional
 credits="Thanks for this example mod goes to Java" #optional
 authors="Let's Dev Together Team" #optional
 description='''
